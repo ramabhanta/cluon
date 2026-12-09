@@ -1,13 +1,13 @@
-import React from 'react';
+import React, { memo } from 'react';
 import { motion } from 'framer-motion';
 import { Phone, ShieldCheck, Sparkles, MapPin } from 'lucide-react';
 import { extractPhoneNumber, formatTimeAgo } from '../lib/constants';
 
-export default function FinderAlertBanner({ alerts = [], compact = false }) {
+function FinderAlertBanner({ alerts = [], compact = false }) {
   if (!alerts.length) return null;
 
   return (
-    <div className="space-y-3">
+    <section aria-label="Owner verified alerts" className="space-y-3">
       {alerts.map((alert, idx) => {
         const item = alert.found_item || {};
         const claimantName = alert.claimant_name || item.claimant_name || 'Verified Owner';
@@ -75,6 +75,8 @@ export default function FinderAlertBanner({ alerts = [], compact = false }) {
           </motion.div>
         );
       })}
-    </div>
+    </section>
   );
 }
+
+export default memo(FinderAlertBanner);

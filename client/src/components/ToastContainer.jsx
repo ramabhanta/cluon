@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { memo } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { CheckCircle2, AlertTriangle, Info, Cpu, X } from 'lucide-react';
 
@@ -9,9 +9,14 @@ const ICON_MAP = {
   info: { icon: Info, color: 'text-sky-300', border: 'border-sky-400/35', glow: 'shadow-[0_0_20px_rgba(56,189,248,0.18)]' },
 };
 
-export default function ToastContainer({ toasts, onDismiss }) {
+function ToastContainer({ toasts, onDismiss }) {
   return (
-    <div className="fixed bottom-20 md:bottom-6 right-4 z-[100] flex flex-col gap-2.5 max-w-sm w-full pointer-events-none">
+    <div
+      role="status"
+      aria-live="polite"
+      aria-label="System notifications"
+      className="fixed bottom-20 md:bottom-6 right-4 z-[100] flex flex-col gap-2.5 max-w-sm w-full pointer-events-none"
+    >
       <AnimatePresence>
         {toasts.map((toast) => {
           const cfg = ICON_MAP[toast.type] || ICON_MAP.info;
@@ -47,3 +52,5 @@ export default function ToastContainer({ toasts, onDismiss }) {
     </div>
   );
 }
+
+export default memo(ToastContainer);

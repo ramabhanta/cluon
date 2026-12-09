@@ -8,4 +8,9 @@ export default defineConfig({
     host: 'localhost',
     strictPort: true,
   },
+  test: {
+    environment: 'jsdom',
+    globals: true,
+    setupFiles: './src/testSetup.js',
+  },
 });

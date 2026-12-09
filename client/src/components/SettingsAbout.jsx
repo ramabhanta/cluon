@@ -86,9 +86,9 @@ export default function SettingsAbout({
             <Settings className="w-3.5 h-3.5" />
             Cluon Core Configuration
           </div>
-          <h2 className="text-2xl font-bold text-white tracking-tight">
+          <h1 className="text-2xl font-bold text-white tracking-tight">
             System Settings &amp; Architecture
-          </h2>
+          </h1>
         </div>
 
         <div className="inline-flex rounded-xl bg-white/[0.04] p-1 border border-white/10">
@@ -160,6 +160,9 @@ export default function SettingsAbout({
                     </div>
                   </div>
                   <button
+                    type="button"
+                    role="switch"
+                    aria-checked={on}
                     onClick={() => toggleSetting(item.key)}
                     className={`w-12 h-6 rounded-full p-0.5 transition-colors shrink-0 ${
                       on ? 'bg-[#10B981]' : 'bg-slate-700'
@@ -183,13 +186,16 @@ export default function SettingsAbout({
                   <MapPin className="w-4 h-4 text-[#10B981]" />
                 </div>
                 <div>
-                  <p className="text-sm font-semibold text-white">Default Campus Zone</p>
+                  <label htmlFor="default-zone-select" className="text-sm font-semibold text-white block">
+                    Default Campus Zone
+                  </label>
                   <p className="text-xs text-slate-400 mt-0.5">
                     Initial sector filter applied when opening Command Radar.
                   </p>
                 </div>
               </div>
               <select
+                id="default-zone-select"
                 value={settings.defaultZone}
                 onChange={(e) => {
                   const next = { ...settings, defaultZone: e.target.value };

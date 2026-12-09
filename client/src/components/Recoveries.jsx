@@ -14,10 +14,10 @@ import {
 import QrCodeSvg from './QrCodeSvg';
 import {
   formatTimeAgo,
-  getCategoryFallbackImage,
   extractPhoneNumber,
 } from '../lib/constants';
 import { downloadRecoveryReceipt } from '../lib/receipt';
+import ItemCardImage from './ItemCardImage';
 
 export default function Recoveries({ verifications = [], addToast }) {
   const verifiedPasses = verifications.filter((v) => v.is_verified);
@@ -39,9 +39,9 @@ export default function Recoveries({ verifications = [], addToast }) {
             <TicketCheck className="w-3.5 h-3.5" />
             Unlocked Custody Releases
           </div>
-          <h2 className="text-2xl font-bold text-white tracking-tight">
+          <h1 className="text-2xl font-bold text-white tracking-tight">
             My Recoveries &amp; Digital Passes ({verifiedPasses.length})
-          </h2>
+          </h1>
           <p className="text-xs text-slate-400 mt-1">
             Present your encrypted CLN recovery QR pass &amp; Receipt ID at the designated Campus Safe-Zone pickup desk.
           </p>
@@ -117,12 +117,11 @@ export default function Recoveries({ verifications = [], addToast }) {
                   {/* Left: Item Photo & Details */}
                   <div className="flex-1 space-y-3.5 w-full">
                     <div className="flex items-start gap-3.5">
-                      <img
-                        src={item.image_url || getCategoryFallbackImage(item.category)}
-                        onError={(e) => {
-                          e.currentTarget.src = getCategoryFallbackImage(item.category);
-                        }}
-                        alt={item.title || 'Recovered Item'}
+                      <ItemCardImage
+                        src={item.image_url}
+                        title={item.title || 'Recovered Item'}
+                        category={item.category}
+                        type="found"
                         className="w-20 h-20 rounded-2xl object-cover border border-white/15 bg-[#070d1d] shrink-0"
                       />
                       <div className="min-w-0 flex-1">

@@ -184,6 +184,7 @@ export default function TopTelemetryBar({
             <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
+              aria-label="Search lost and found items, tags, or campus locations"
               value={searchQuery}
               onFocus={() => setTextFocused(true)}
               onChange={(e) => {
@@ -206,6 +207,7 @@ export default function TopTelemetryBar({
             {/* Glowing Visual Photo Search Button */}
             <button
               type="button"
+              aria-expanded={visualOpen}
               onClick={() => {
                 setVisualOpen((v) => !v);
                 setTextFocused(false);
@@ -480,6 +482,8 @@ export default function TopTelemetryBar({
           {/* Notification Bell Dropdown */}
           <div className="relative" ref={bellRef}>
             <button
+              type="button"
+              aria-expanded={bellOpen}
               onClick={() => setBellOpen((o) => !o)}
               className="relative p-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-slate-300 hover:text-[#00F0FF] hover:border-[#00F0FF]/40 transition-colors"
               aria-label="Notifications"

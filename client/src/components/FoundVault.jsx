@@ -14,10 +14,10 @@ import {
   ITEM_CATEGORIES,
   CAMPUS_ZONES,
   formatTimeAgo,
-  getCategoryFallbackImage,
   extractPhoneNumber,
 } from '../lib/constants';
 import FinderAlertBanner from './FinderAlertBanner';
+import ItemCardImage from './ItemCardImage';
 
 export default function FoundVault({
   items = [],
@@ -64,9 +64,9 @@ export default function FoundVault({
               <Shield className="w-3.5 h-3.5" />
               Zero-Knowledge Custody Vault
             </div>
-            <h2 className="text-2xl font-bold text-white tracking-tight">
+            <h1 className="text-2xl font-bold text-white tracking-tight">
               Found Vault ({foundItems.length})
-            </h2>
+            </h1>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
@@ -94,6 +94,7 @@ export default function FoundVault({
             {/* Campus Zone Dropdown */}
             <div className="relative">
               <select
+                aria-label="Filter found items by campus zone"
                 value={selectedZone}
                 onChange={(e) => onSelectZone(e.target.value)}
                 className="px-3 py-2 rounded-xl bg-[#0a1122] border border-white/10 text-xs text-slate-200 focus:outline-none focus:border-[#00F0FF]/60"
@@ -154,12 +155,11 @@ export default function FoundVault({
               >
                 {/* Photo Header */}
                 <div className="relative h-48 bg-[#070d1d] overflow-hidden">
-                  <img
-                    src={item.image_url || getCategoryFallbackImage(item.category)}
-                    onError={(e) => {
-                      e.currentTarget.src = getCategoryFallbackImage(item.category);
-                    }}
-                    alt={item.title}
+                  <ItemCardImage
+                    src={item.image_url}
+                    title={item.title}
+                    category={item.category}
+                    type="found"
                     className="w-full h-full object-cover"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#050811] via-transparent to-transparent" />

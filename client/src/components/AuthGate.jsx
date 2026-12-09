@@ -127,6 +127,9 @@ export default function AuthGate({ onAuthenticated, addToast }) {
   const handleJudgeDemo = async () => {
     setScanning(true);
     setLoading(true);
+    const demoEmail =
+      import.meta.env.VITE_DEMO_JUDGE_EMAIL || 'demo.judge@bestiu.edu.in';
+    const demoPass = import.meta.env.VITE_DEMO_JUDGE_PASSWORD || '';
     const demoMeta = {
       full_name: 'Vinay Kumar',
       phone: '+91 9876543210',
@@ -134,9 +137,10 @@ export default function AuthGate({ onAuthenticated, addToast }) {
       campus_id: 'BESTIU-2026',
     };
     try {
+      if (!demoPass) throw new Error('Demo session local mode');
       const { data, error } = await supabase.auth.signInWithPassword({
-        email: 'demo.judge@bestiu.edu.in',
-        password: 'CluonJudge2026!',
+        email: demoEmail,
+        password: demoPass,
       });
       if (error) throw error;
       const mergedUser = {
@@ -148,11 +152,11 @@ export default function AuthGate({ onAuthenticated, addToast }) {
         title: 'Judge Biometric Bypass',
         message: 'Logged in as Vinay Kumar (Student · +91 9876543210)',
       });
-      triggerWarpEnter(mergedUser, { email: 'demo.judge@bestiu.edu.in', ...demoMeta });
+      triggerWarpEnter(mergedUser, { email: demoEmail, ...demoMeta });
     } catch {
       const fallbackUser = {
         id: 'judge-demo-bestiu-2026',
-        email: 'demo.judge@bestiu.edu.in',
+        email: demoEmail,
         user_metadata: demoMeta,
       };
       addToast({
@@ -160,7 +164,7 @@ export default function AuthGate({ onAuthenticated, addToast }) {
         title: 'Judge Demo Activated',
         message: 'Logged in as Vinay Kumar (Student · +91 9876543210)',
       });
-      triggerWarpEnter(fallbackUser, { email: 'demo.judge@bestiu.edu.in', ...demoMeta });
+      triggerWarpEnter(fallbackUser, { email: demoEmail, ...demoMeta });
     } finally {
       setLoading(false);
     }
@@ -223,6 +227,7 @@ export default function AuthGate({ onAuthenticated, addToast }) {
               whileTap={{ scale: 0.95 }}
               onMouseEnter={() => setScanning(true)}
               onMouseLeave={() => setScanning(false)}
+              aria-label="Biometric fingerprint scan for one-click judge demo access"
               className={`relative z-10 w-24 h-24 rounded-full flex items-center justify-center transition-all duration-300 cursor-pointer border ${
                 scanning
                   ? 'bg-[#00F0FF]/20 border-[#00F0FF] shadow-[0_0_40px_rgba(0,240,255,0.55)]'
@@ -330,12 +335,13 @@ export default function AuthGate({ onAuthenticated, addToast }) {
                 <>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div>
-                      <label className="block text-xs font-mono text-slate-400 mb-1">
+                      <label htmlFor="auth-fullname" className="block text-xs font-mono text-slate-400 mb-1">
                         Full Name *
                       </label>
                       <div className="relative">
-                        <User className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                        <User className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" aria-hidden="true" />
                         <input
+                          id="auth-fullname"
                           type="text"
                           required
                           value={fullName}
@@ -347,12 +353,13 @@ export default function AuthGate({ onAuthenticated, addToast }) {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-mono text-slate-400 mb-1">
+                      <label htmlFor="auth-phone" className="block text-xs font-mono text-slate-400 mb-1">
                         Phone Number *
                       </label>
                       <div className="relative">
-                        <Phone className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                        <Phone className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" aria-hidden="true" />
                         <input
+                          id="auth-phone"
                           type="tel"
                           required
                           value={phone}
@@ -417,12 +424,13 @@ export default function AuthGate({ onAuthenticated, addToast }) {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div>
-                  <label className="block text-xs font-mono text-slate-400 mb-1">
+                  <label htmlFor="auth-email" className="block text-xs font-mono text-slate-400 mb-1">
                     Email ID *
                   </label>
                   <div className="relative">
-                    <Mail className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                    <Mail className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" aria-hidden="true" />
                     <input
+                      id="auth-email"
                       type="email"
                       required
                       value={email}
@@ -434,12 +442,13 @@ export default function AuthGate({ onAuthenticated, addToast }) {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-mono text-slate-400 mb-1">
+                  <label htmlFor="auth-password" className="block text-xs font-mono text-slate-400 mb-1">
                     Password *
                   </label>
                   <div className="relative">
-                    <Lock className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                    <Lock className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" aria-hidden="true" />
                     <input
+                      id="auth-password"
                       type="password"
                       required
                       value={password}

@@ -12,8 +12,9 @@ import {
   Cpu,
   Plus,
 } from 'lucide-react';
-import { CAMPUS_ZONES, formatTimeAgo, getCategoryFallbackImage } from '../lib/constants';
+import { CAMPUS_ZONES, formatTimeAgo } from '../lib/constants';
 import FinderAlertBanner from './FinderAlertBanner';
+import ItemCardImage from './ItemCardImage';
 
 export default function Dashboard({
   items = [],
@@ -151,9 +152,9 @@ export default function Dashboard({
                   <Sparkles className="w-3 h-3" />
                   Command Radar · Live Telemetry
                 </div>
-                <h2 className="text-2xl md:text-3xl font-bold text-white tracking-tight">
+                <h1 className="text-2xl md:text-3xl font-bold text-white tracking-tight">
                   BESTIU Autonomous Recovery Grid
-                </h2>
+                </h1>
               </div>
 
               <div className="flex items-center gap-2">
@@ -249,7 +250,7 @@ export default function Dashboard({
                 <Shield className="w-4 h-4 text-[#00F0FF]" />
               </div>
               <div>
-                <h3 className="text-base font-bold text-white">Recent Found Detections</h3>
+                <h2 className="text-base font-bold text-white">Recent Found Detections</h2>
                 <p className="text-[11px] font-mono text-slate-400">
                   Protected by Zero-Knowledge Clues
                 </p>
@@ -275,12 +276,11 @@ export default function Dashboard({
                   whileHover={{ y: -2, scale: 1.005 }}
                   className="p-3.5 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-[#00F0FF]/45 transition-all flex flex-col sm:flex-row gap-3.5 items-start sm:items-center"
                 >
-                  <img
-                    src={item.image_url || getCategoryFallbackImage(item.category)}
-                    onError={(e) => {
-                      e.currentTarget.src = getCategoryFallbackImage(item.category);
-                    }}
-                    alt={item.title}
+                  <ItemCardImage
+                    src={item.image_url}
+                    title={item.title}
+                    category={item.category}
+                    type="found"
                     className="w-full sm:w-20 h-28 sm:h-20 rounded-xl object-cover border border-white/10 bg-[#070d1d] shrink-0"
                   />
                   <div className="flex-1 min-w-0 space-y-1.5">
@@ -329,7 +329,7 @@ export default function Dashboard({
                 <Radio className="w-4 h-4 text-amber-400" />
               </div>
               <div>
-                <h3 className="text-base font-bold text-white">Urgent Lost Signals</h3>
+                <h2 className="text-base font-bold text-white">Urgent Lost Signals</h2>
                 <p className="text-[11px] font-mono text-slate-400">
                   Instant Neural Cross-Matching Ready
                 </p>
@@ -355,12 +355,11 @@ export default function Dashboard({
                   whileHover={{ y: -2, scale: 1.005 }}
                   className="p-3.5 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-amber-400/45 transition-all flex flex-col sm:flex-row gap-3.5 items-start sm:items-center"
                 >
-                  <img
-                    src={item.image_url || getCategoryFallbackImage(item.category)}
-                    onError={(e) => {
-                      e.currentTarget.src = getCategoryFallbackImage(item.category);
-                    }}
-                    alt={item.title}
+                  <ItemCardImage
+                    src={item.image_url}
+                    title={item.title}
+                    category={item.category}
+                    type="lost"
                     className="w-full sm:w-20 h-28 sm:h-20 rounded-xl object-cover border border-white/10 bg-[#070d1d] shrink-0"
                   />
                   <div className="flex-1 min-w-0 space-y-1.5">

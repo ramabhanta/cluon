@@ -43,7 +43,7 @@ export default function SidebarNav({
           <CluonLogo size={38} />
         </div>
 
-        <nav className="flex-1 p-3 space-y-1.5 overflow-y-auto">
+        <nav aria-label="Primary desktop navigation" className="flex-1 p-3 space-y-1.5 overflow-y-auto">
           <p className="px-3 pt-1 pb-2 text-[10px] font-mono uppercase tracking-[0.2em] text-slate-500">
             Operations Grid
           </p>
@@ -54,6 +54,8 @@ export default function SidebarNav({
             return (
               <button
                 key={item.id}
+                type="button"
+                aria-current={isActive ? 'page' : undefined}
                 onClick={() => onSelectTab(item.id)}
                 className={`w-full relative flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all ${
                   isActive
@@ -117,13 +119,18 @@ export default function SidebarNav({
       </aside>
 
       {/* Mobile Bottom Navigation Bar */}
-      <nav className="lg:hidden fixed bottom-0 inset-x-0 z-40 backdrop-blur-2xl bg-[#050811]/95 border-t border-white/10 px-1.5 pt-1.5 pb-[max(0.45rem,env(safe-area-inset-bottom))] flex items-center justify-around">
+      <nav
+        aria-label="Mobile navigation"
+        className="lg:hidden fixed bottom-0 inset-x-0 z-40 backdrop-blur-2xl bg-[#050811]/95 border-t border-white/10 px-1.5 pt-1.5 pb-[max(0.45rem,env(safe-area-inset-bottom))] flex items-center justify-around"
+      >
         {NAV_ITEMS.map((item) => {
           const Icon = item.icon;
           const isActive = activeTab === item.id;
           return (
             <button
               key={item.id}
+              type="button"
+              aria-current={isActive ? 'page' : undefined}
               onClick={() => onSelectTab(item.id)}
               className={`min-h-[44px] min-w-[48px] flex flex-col items-center justify-center gap-0.5 px-2 py-1.5 rounded-xl text-[10px] font-medium transition-colors ${
                 isActive ? 'text-[#00F0FF] bg-[#00F0FF]/10' : 'text-slate-400'

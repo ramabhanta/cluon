@@ -129,14 +129,36 @@ export async function uploadImageToStorage(file) {
     if (pub?.publicUrl) {
       return { url: pub.publicUrl, storage: 'supabase-storage' };
     }
-  } catch (err) {
-    console.warn('Supabase storage upload fallback to base64:', err?.message);
+  } catch {
+    // Graceful inline DataURL compression fallback when Storage bucket is unavailable
   }
 
-  // Fallback to base64 DataURL if storage upload fails
+  // Fallback to compressed base64 DataURL if storage upload fails (kept under 1mb JSON limit)
   const dataUrl = await new Promise((resolve, reject) => {
     const reader = new FileReader();
-    reader.onload = () => resolve(reader.result);
+    reader.onload = () => {
+      const raw = String(reader.result || '');
+      if (raw.length <= 700_000 || typeof document === 'undefined') {
+        resolve(raw);
+        return;
+      }
+      const img = new Image();
+      img.onload = () => {
+        const scale = Math.min(1, 900 / Math.max(img.width || 900, img.height || 900));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(img.width * scale));
+        canvas.height = Math.max(1, Math.round(img.height * scale));
+        const ctx = canvas.getContext('2d');
+        if (!ctx) {
+          resolve(raw.slice(0, 700_000));
+          return;
+        }
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL('image/jpeg', 0.8));
+      };
+      img.onerror = () => resolve(raw);
+      img.src = raw;
+    };
     reader.onerror = reject;
     reader.readAsDataURL(file);
   });

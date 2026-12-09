@@ -3,22 +3,17 @@ import { motion, AnimatePresence } from 'framer-motion';
 import confetti from 'canvas-confetti';
 import {
   X,
-  ShieldCheck,
   ShieldAlert,
   Bot,
   Send,
   MapPin,
-  Phone,
   RotateCcw,
   Lock,
   Camera,
   Upload,
   KeyRound,
-  Download,
-  Printer,
   Sparkles,
   CheckCircle2,
-  FileCheck2,
   FileText,
   ShieldAlert as ShieldWarn,
 } from 'lucide-react';
@@ -28,13 +23,10 @@ import {
   verifyDocumentProof,
   uploadImageToStorage,
 } from '../lib/api';
-import {
-  isHighValueAsset,
-  getCategoryFallbackImage,
-  extractPhoneNumber,
-} from '../lib/constants';
+import { isHighValueAsset } from '../lib/constants';
 import { downloadRecoveryReceipt } from '../lib/receipt';
-import QrCodeSvg from './QrCodeSvg';
+import ItemCardImage from './ItemCardImage';
+import VerificationPassView from './modals/VerificationPassView';
 
 export default function InterrogationModal({
   isOpen,
@@ -328,6 +320,9 @@ export default function InterrogationModal({
         className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-[#03050c]/85 backdrop-blur-lg overflow-y-auto"
       >
         <motion.div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="interrogation-modal-title"
           initial={{ opacity: 0, scale: 0.96, y: 18 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.96, y: 18 }}
@@ -337,10 +332,10 @@ export default function InterrogationModal({
           <div className="px-6 py-4 border-b border-white/10 flex items-center justify-between gap-4 shrink-0">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl bg-[#00F0FF]/15 border border-[#00F0FF]/40 flex items-center justify-center">
-                <Lock className="w-5 h-5 text-[#00F0FF]" />
+                <Lock className="w-5 h-5 text-[#00F0FF]" aria-hidden="true" />
               </div>
               <div>
-                <h2 className="text-base md:text-lg font-bold text-white">
+                <h2 id="interrogation-modal-title" className="text-base md:text-lg font-bold text-white">
                   Tiered Ownership Verification — Agent-03
                 </h2>
                 <p className="text-[11px] font-mono text-slate-400">
@@ -384,12 +379,11 @@ export default function InterrogationModal({
 
             {/* Target Item Summary */}
             <div className="p-3.5 rounded-2xl bg-white/[0.03] border border-white/10 flex items-center gap-3.5">
-              <img
-                src={foundItem.image_url || getCategoryFallbackImage(foundItem.category)}
-                onError={(e) => {
-                  e.currentTarget.src = getCategoryFallbackImage(foundItem.category);
-                }}
-                alt={foundItem.title}
+              <ItemCardImage
+                src={foundItem.image_url}
+                title={foundItem.title}
+                category={foundItem.category}
+                type="found"
                 className="w-16 h-16 rounded-xl object-cover border border-white/10 shrink-0 bg-[#050811]"
               />
               <div className="min-w-0 flex-1">
@@ -400,7 +394,7 @@ export default function InterrogationModal({
                   {foundItem.title}
                 </h3>
                 <p className="text-xs text-slate-400 flex items-center gap-1">
-                  <MapPin className="w-3 h-3 text-[#10B981]" />
+                  <MapPin className="w-3 h-3 text-[#10B981]" aria-hidden="true" />
                   Custody Zone: {foundItem.location}
                 </p>
               </div>
@@ -408,138 +402,11 @@ export default function InterrogationModal({
 
             {/* Verified Receipt & Spot Pass View */}
             {result?.verified ? (
-              <motion.div
-                initial={{ opacity: 0, scale: 0.94 }}
-                animate={{ opacity: 1, scale: 1 }}
-                className="space-y-4"
-              >
-                <motion.div
-                  initial={{ scale: 1.25, rotate: -4, opacity: 0 }}
-                  animate={{ scale: 1, rotate: -1, opacity: 1 }}
-                  transition={{ type: 'spring', stiffness: 320, damping: 18 }}
-                  className={`mx-auto w-fit px-4 py-2.5 rounded-xl border-2 font-mono font-extrabold tracking-wide text-xs md:text-sm text-center flex items-center gap-2 ${
-                    result.requires_spot_check
-                      ? 'border-amber-400 bg-amber-500/15 text-amber-200 shadow-[0_0_28px_rgba(245,158,11,0.3)]'
-                      : 'border-[#10B981] bg-[#10B981]/15 text-[#10B981] shadow-[0_0_28px_rgba(16,185,129,0.35)]'
-                  }`}
-                >
-                  <ShieldCheck className="w-5 h-5 shrink-0" />
-                  <span>
-                    {result.pass_status ||
-                      `IDENTITY VERIFIED (${result.confidence}%)`}
-                  </span>
-                </motion.div>
-
-                {/* Receipt & Spot Pass Card */}
-                <div className="p-5 rounded-2xl bg-gradient-to-br from-[#10B981]/12 via-[#071126] to-[#00F0FF]/10 border border-[#10B981]/45 space-y-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/10">
-                    <div className="flex items-center gap-2">
-                      <FileCheck2 className="w-4 h-4 text-[#10B981]" />
-                      <span className="text-xs font-mono font-bold text-[#10B981] uppercase">
-                        Recovery Receipt &amp; Spot Pass
-                      </span>
-                    </div>
-                    <span className="text-xs font-mono px-2.5 py-0.5 rounded bg-[#00F0FF]/15 text-[#00F0FF] border border-[#00F0FF]/35">
-                      RECEIPT: {result.receipt_id || 'RCP-000000'}
-                    </span>
-                  </div>
-
-                  <div className="flex flex-col sm:flex-row items-center gap-5">
-                    <div className="flex flex-col items-center gap-2 shrink-0">
-                      <QrCodeSvg value={result.recovery_code} size={120} />
-                      <span className="text-xs font-mono font-extrabold text-[#10B981]">
-                        {result.recovery_code}
-                      </span>
-                    </div>
-
-                    <div className="flex-1 space-y-2.5 text-xs w-full">
-                      <div className="p-2.5 rounded-xl bg-white/[0.04] border border-white/10">
-                        <p className="text-[10px] font-mono uppercase text-slate-400">
-                          Designated Campus Spot Location
-                        </p>
-                        <p className="font-semibold text-white mt-0.5 flex items-start gap-1.5">
-                          <MapPin className="w-3.5 h-3.5 text-[#00F0FF] shrink-0 mt-0.5" />
-                          <span>{result.pickup_location}</span>
-                        </p>
-                      </div>
-
-                      <div className="p-3 rounded-xl bg-white/[0.04] border border-[#10B981]/35 space-y-2">
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <div>
-                            <p className="text-[10px] font-mono uppercase text-slate-400">
-                              Finder / Custodian Contact
-                            </p>
-                            <p className="font-bold text-white mt-0.5">
-                              {result.finder_name || 'Campus Custodian'}{' '}
-                              <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#00F0FF]/15 text-[#00F0FF] ml-1">
-                                {result.finder_role || 'Custodian'}
-                              </span>
-                            </p>
-                            <p className="text-xs font-mono text-emerald-200 mt-0.5">
-                              {result.finder_phone || extractPhoneNumber(result.finder_contact)}
-                            </p>
-                          </div>
-
-                          <a
-                            href={`tel:${extractPhoneNumber(
-                              result.finder_phone || result.finder_contact
-                            )}`}
-                            className="min-h-[44px] px-4 py-2 rounded-xl bg-gradient-to-r from-[#10B981] to-[#00F0FF] text-[#050811] font-bold text-xs flex items-center gap-2 shadow-[0_0_24px_rgba(16,185,129,0.45)] hover:opacity-95 transition-opacity shrink-0"
-                          >
-                            <Phone className="w-4 h-4" />
-                            Call Finder Now
-                          </a>
-                        </div>
-                      </div>
-
-                      <div
-                        className={`p-2.5 rounded-xl border leading-relaxed ${
-                          result.requires_spot_check
-                            ? 'bg-amber-500/12 border-amber-400/40 text-amber-100'
-                            : 'bg-[#00F0FF]/10 border-[#00F0FF]/30 text-cyan-100'
-                        }`}
-                      >
-                        <span
-                          className={`block text-[10px] font-mono uppercase mb-0.5 ${
-                            result.requires_spot_check ? 'text-amber-300' : 'text-[#00F0FF]'
-                          }`}
-                        >
-                          {result.requires_spot_check
-                            ? 'Mandatory Handover Rule'
-                            : 'Pickup Instructions'}
-                        </span>
-                        {result.spot_instructions}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                  <button
-                    type="button"
-                    onClick={handleDownloadReceipt}
-                    className="py-2.5 px-3 rounded-xl bg-white/[0.06] border border-white/15 text-xs font-semibold text-white hover:border-[#00F0FF]/50 flex items-center justify-center gap-1.5"
-                  >
-                    <Download className="w-3.5 h-3.5 text-[#00F0FF]" />
-                    Download Receipt
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => window.print()}
-                    className="py-2.5 px-3 rounded-xl bg-white/[0.06] border border-white/15 text-xs font-semibold text-white hover:border-[#00F0FF]/50 flex items-center justify-center gap-1.5"
-                  >
-                    <Printer className="w-3.5 h-3.5 text-[#10B981]" />
-                    Print Pass
-                  </button>
-                  <button
-                    type="button"
-                    onClick={onClose}
-                    className="py-2.5 px-3 rounded-xl bg-gradient-to-r from-[#10B981] to-[#00F0FF] text-[#050811] font-bold text-xs flex items-center justify-center"
-                  >
-                    Done · View in Passes
-                  </button>
-                </div>
-              </motion.div>
+              <VerificationPassView
+                result={result}
+                onDownloadReceipt={handleDownloadReceipt}
+                onClose={onClose}
+              />
             ) : (
               <>
                 {/* 4 Verification Tabs */}

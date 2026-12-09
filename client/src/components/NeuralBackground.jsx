@@ -1,9 +1,12 @@
-import React from 'react';
+import React, { memo } from 'react';
 import { motion } from 'framer-motion';
 
-export default function NeuralBackground() {
+function NeuralBackground() {
   return (
-    <div className="fixed inset-0 pointer-events-none overflow-hidden z-0 bg-[#050811]">
+    <div
+      aria-hidden="true"
+      className="fixed inset-0 pointer-events-none overflow-hidden z-0 bg-[#050811]"
+    >
       {/* Neural grid overlay */}
       <div className="absolute inset-0 cyber-grid-bg opacity-80" />
 
@@ -47,3 +50,5 @@ export default function NeuralBackground() {
     </div>
   );
 }
+
+export default memo(NeuralBackground);

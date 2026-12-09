@@ -1,13 +1,13 @@
-import React from 'react';
+import React, { memo } from 'react';
 
-export default function CluonLogo({ size = 40, showText = true }) {
+function CluonLogo({ size = 40, showText = true }) {
   const height = Math.max(28, size);
 
   return (
     <div className="flex items-center gap-2.5 select-none">
       <img
         src="/logo.png"
-        alt="Cluon Logo"
+        alt="ClueOn — Autonomous Campus Lost & Found"
         style={{ height: `${height}px` }}
         className="w-auto object-contain mix-blend-screen drop-shadow-[0_0_12px_rgba(0,240,255,0.4)]"
       />
@@ -19,3 +19,5 @@ export default function CluonLogo({ size = 40, showText = true }) {
     </div>
   );
 }
+
+export default memo(CluonLogo);

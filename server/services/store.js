@@ -6,13 +6,32 @@ import { createClient } from '@supabase/supabase-js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const DATA_DIR = path.join(__dirname, 'data');
-const STORE_FILE = path.join(DATA_DIR, 'cluon-store.json');
+const DEFAULT_DATA_DIR = path.join(__dirname, '..', 'data');
+const DEFAULT_STORE_FILE = path.join(DEFAULT_DATA_DIR, 'cluon-store.json');
 
-export const supabase = createClient(
-  process.env.SUPABASE_URL,
-  process.env.SUPABASE_SERVICE_ROLE_KEY
-);
+function getStoreFilePath() {
+  return process.env.CLUON_STORE_FILE || DEFAULT_STORE_FILE;
+}
+
+let supabaseClient = null;
+function getSupabaseOrThrow() {
+  if (process.env.NODE_ENV === 'test' && process.env.CLUON_FORCE_LOCAL_STORE !== 'false') {
+    const err = new Error('Test mode local store active');
+    err.code = 'LOCAL_TEST_MODE';
+    throw err;
+  }
+  const url = process.env.SUPABASE_URL;
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!url || !key) {
+    const err = new Error('Supabase credentials not configured');
+    err.code = 'SUPABASE_NOT_CONFIGURED';
+    throw err;
+  }
+  if (!supabaseClient) {
+    supabaseClient = createClient(url, key);
+  }
+  return supabaseClient;
+}
 
 let dbMode = 'supabase';
 let lastDbError = null;
@@ -21,10 +40,12 @@ export function getDbStatus() {
   return { dbMode, lastDbError };
 }
 
-function isPermissionError(err) {
+function isFallbackError(err) {
   if (!err) return false;
   return (
     err.code === '42501' ||
+    err.code === 'LOCAL_TEST_MODE' ||
+    err.code === 'SUPABASE_NOT_CONFIGURED' ||
     (typeof err.message === 'string' &&
       err.message.toLowerCase().includes('permission denied'))
   );
@@ -363,33 +384,37 @@ export function buildDemoSeedData(userEmail = 'demo.judge@bestiu.edu.in') {
 }
 
 function ensureLocalStore() {
-  if (!fs.existsSync(DATA_DIR)) {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
+  const filePath = getStoreFilePath();
+  const dir = path.dirname(filePath);
+  if (!fs.existsSync(dir)) {
+    fs.mkdirSync(dir, { recursive: true });
   }
-  if (!fs.existsSync(STORE_FILE)) {
+  if (!fs.existsSync(filePath)) {
     const seed = buildDemoSeedData();
-    fs.writeFileSync(STORE_FILE, JSON.stringify(seed, null, 2));
+    fs.writeFileSync(filePath, JSON.stringify(seed, null, 2));
   }
+  return filePath;
 }
 
 function readLocalStore() {
-  ensureLocalStore();
+  const filePath = ensureLocalStore();
   try {
-    return JSON.parse(fs.readFileSync(STORE_FILE, 'utf8'));
+    return JSON.parse(fs.readFileSync(filePath, 'utf8'));
   } catch {
     const seed = buildDemoSeedData();
-    fs.writeFileSync(STORE_FILE, JSON.stringify(seed, null, 2));
+    fs.writeFileSync(filePath, JSON.stringify(seed, null, 2));
     return seed;
   }
 }
 
 function writeLocalStore(data) {
-  ensureLocalStore();
-  fs.writeFileSync(STORE_FILE, JSON.stringify(data, null, 2));
+  const filePath = ensureLocalStore();
+  fs.writeFileSync(filePath, JSON.stringify(data, null, 2));
 }
 
 export async function listItems({ type, status, category, location } = {}) {
   try {
+    const supabase = getSupabaseOrThrow();
     let query = supabase
       .from('items')
       .select('*')
@@ -405,7 +430,7 @@ export async function listItems({ type, status, category, location } = {}) {
     lastDbError = null;
     return data || [];
   } catch (err) {
-    if (isPermissionError(err)) {
+    if (isFallbackError(err)) {
       dbMode = 'local-fallback';
       lastDbError = err.message;
       const store = readLocalStore();
@@ -425,6 +450,7 @@ export async function listItems({ type, status, category, location } = {}) {
 
 export async function getItemById(id) {
   try {
+    const supabase = getSupabaseOrThrow();
     const { data, error } = await supabase
       .from('items')
       .select('*')
@@ -435,7 +461,7 @@ export async function getItemById(id) {
     lastDbError = null;
     return data;
   } catch (err) {
-    if (isPermissionError(err)) {
+    if (isFallbackError(err)) {
       dbMode = 'local-fallback';
       lastDbError = err.message;
       const store = readLocalStore();
@@ -474,6 +500,7 @@ export async function createItem(payload) {
   };
 
   try {
+    const supabase = getSupabaseOrThrow();
     const { data, error } = await supabase
       .from('items')
       .insert([pgItem])
@@ -484,7 +511,7 @@ export async function createItem(payload) {
     lastDbError = null;
     return { ...fullItem, ...data };
   } catch (err) {
-    if (isPermissionError(err)) {
+    if (isFallbackError(err)) {
       dbMode = 'local-fallback';
       lastDbError = err.message;
       const store = readLocalStore();
@@ -499,6 +526,7 @@ export async function createItem(payload) {
 export async function updateItemStatus(id, status, claimantInfo = null) {
   if (!id) return null;
   try {
+    const supabase = getSupabaseOrThrow();
     const { data, error } = await supabase
       .from('items')
       .update({ status })
@@ -510,7 +538,7 @@ export async function updateItemStatus(id, status, claimantInfo = null) {
     lastDbError = null;
     return claimantInfo ? { ...data, ...claimantInfo } : data;
   } catch (err) {
-    if (isPermissionError(err)) {
+    if (isFallbackError(err)) {
       dbMode = 'local-fallback';
       lastDbError = err.message;
       const store = readLocalStore();
@@ -541,6 +569,7 @@ export async function insertVerification(record) {
   };
 
   try {
+    const supabase = getSupabaseOrThrow();
     const { data, error } = await supabase
       .from('verifications')
       .insert([row])
@@ -572,7 +601,7 @@ export async function insertVerification(record) {
       verified_at: record.verified_at || new Date().toISOString(),
     };
   } catch (err) {
-    if (isPermissionError(err)) {
+    if (isFallbackError(err)) {
       dbMode = 'local-fallback';
       lastDbError = err.message;
       const store = readLocalStore();
@@ -609,6 +638,7 @@ export async function insertVerification(record) {
 
 export async function listVerificationsWithItems() {
   try {
+    const supabase = getSupabaseOrThrow();
     const { data: verifs, error } = await supabase
       .from('verifications')
       .select('*')
@@ -639,7 +669,7 @@ export async function listVerificationsWithItems() {
       };
     });
   } catch (err) {
-    if (isPermissionError(err)) {
+    if (isFallbackError(err)) {
       dbMode = 'local-fallback';
       lastDbError = err.message;
       const store = readLocalStore();
@@ -665,7 +695,7 @@ export async function listVerificationsWithItems() {
 export async function resetAndSeedDemo(userEmail) {
   const seed = buildDemoSeedData(userEmail);
   try {
-    // Attempt to upsert into Supabase if permitted
+    const supabase = getSupabaseOrThrow();
     const { error: delV } = await supabase
       .from('verifications')
       .delete()
@@ -730,7 +760,7 @@ export async function resetAndSeedDemo(userEmail) {
     lastDbError = null;
     return { mode: 'supabase', count: seed.items.length };
   } catch (err) {
-    if (isPermissionError(err)) {
+    if (isFallbackError(err)) {
       dbMode = 'local-fallback';
       lastDbError = err.message;
       writeLocalStore(seed);

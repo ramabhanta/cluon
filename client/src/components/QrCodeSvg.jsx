@@ -1,9 +1,9 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, memo } from 'react';
 
 /**
  * Deterministic crisp SVG QR matrix rendered from recovery token string.
  */
-export default function QrCodeSvg({ value = 'CLN-849201', size = 128 }) {
+function QrCodeSvg({ value = 'CLN-849201', size = 128 }) {
   const grid = useMemo(() => {
     const dim = 21;
     const matrix = Array.from({ length: dim }, () => Array(dim).fill(false));
@@ -55,10 +55,12 @@ export default function QrCodeSvg({ value = 'CLN-849201', size = 128 }) {
 
   return (
     <div
+      role="img"
+      aria-label={`Recovery QR Pass for token ${value}`}
       className="p-2.5 rounded-xl bg-white shadow-[0_0_24px_rgba(16,185,129,0.28)] inline-flex items-center justify-center"
       style={{ width: size, height: size }}
     >
-      <svg viewBox="0 0 100 100" className="w-full h-full">
+      <svg viewBox="0 0 100 100" className="w-full h-full" aria-hidden="true">
         <rect width="100" height="100" fill="#ffffff" />
         {grid.map((row, r) =>
           row.map((on, c) =>
@@ -78,3 +80,5 @@ export default function QrCodeSvg({ value = 'CLN-849201', size = 128 }) {
     </div>
   );
 }
+
+export default memo(QrCodeSvg);

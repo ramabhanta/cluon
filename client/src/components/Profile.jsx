@@ -14,8 +14,9 @@ import {
   BadgeCheck,
   LogOut,
 } from 'lucide-react';
-import { formatTimeAgo, getCategoryFallbackImage } from '../lib/constants';
+import { formatTimeAgo } from '../lib/constants';
 import FinderAlertBanner from './FinderAlertBanner';
+import ItemCardImage from './ItemCardImage';
 
 export default function Profile({
   user,
@@ -95,7 +96,7 @@ export default function Profile({
               <UserCheck className="w-3.5 h-3.5" />
               Detective Rank · Tier-S Citizen
             </div>
-            <h2 className="text-2xl font-bold text-white">{fullName}</h2>
+            <h1 className="text-2xl font-bold text-white">{fullName}</h1>
             <div className="flex flex-wrap items-center gap-2.5 text-xs font-mono text-slate-400">
               <span className="px-2 py-0.5 rounded bg-[#00F0FF]/15 text-[#00F0FF] border border-[#00F0FF]/35 flex items-center gap-1">
                 <Briefcase className="w-3 h-3" />
@@ -193,12 +194,11 @@ export default function Profile({
               className="p-3.5 rounded-2xl bg-white/[0.03] border border-white/10 flex items-center justify-between gap-4"
             >
               <div className="flex items-center gap-3 min-w-0">
-                <img
-                  src={item.image_url || getCategoryFallbackImage(item.category)}
-                  onError={(e) => {
-                    e.currentTarget.src = getCategoryFallbackImage(item.category);
-                  }}
-                  alt={item.title}
+                <ItemCardImage
+                  src={item.image_url}
+                  title={item.title}
+                  category={item.category}
+                  type={item.type}
                   className="w-12 h-12 rounded-xl object-cover border border-white/10 shrink-0"
                 />
                 <div className="min-w-0">

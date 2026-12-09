@@ -10,7 +10,8 @@ import {
   ArrowRight,
   Plus,
 } from 'lucide-react';
-import { formatTimeAgo, getCategoryFallbackImage } from '../lib/constants';
+import { formatTimeAgo } from '../lib/constants';
+import ItemCardImage from './ItemCardImage';
 
 export default function LostSignals({
   items = [],
@@ -47,9 +48,9 @@ export default function LostSignals({
             <Radio className="w-3.5 h-3.5" />
             Active Distress Beacons
           </div>
-          <h2 className="text-2xl font-bold text-white tracking-tight">
+          <h1 className="text-2xl font-bold text-white tracking-tight">
             Lost Signals ({lostItems.length})
-          </h2>
+          </h1>
           <p className="text-xs text-slate-400 mt-1">
             Trigger Agent-02 Neural Auto-Match on any lost report to correlate against the Found Vault.
           </p>
@@ -87,12 +88,11 @@ export default function LostSignals({
                 className="glass-card rounded-3xl p-5 space-y-4"
               >
                 <div className="flex flex-col md:flex-row gap-4 items-start md:items-center">
-                  <img
-                    src={lost.image_url || getCategoryFallbackImage(lost.category)}
-                    onError={(e) => {
-                      e.currentTarget.src = getCategoryFallbackImage(lost.category);
-                    }}
-                    alt={lost.title}
+                  <ItemCardImage
+                    src={lost.image_url}
+                    title={lost.title}
+                    category={lost.category}
+                    type="lost"
                     className="w-full md:w-28 h-36 md:h-28 rounded-2xl object-cover border border-white/10 bg-[#070d1d] shrink-0"
                   />
 

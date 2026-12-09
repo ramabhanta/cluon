@@ -1,4 +1,27 @@
-node_modules
+# Dependencies
+node_modules/
+*/node_modules/
+
+# Environment variables (keep .env.example templates tracked)
 .env
-dist
+.env.*
+!.env.example
+*/.env
+*/.env.*
+!*/.env.example
+
+# Build outputs
+dist/
+build/
+*/dist/
+*/build/
+
+# Test coverage & temporary artifacts
+coverage/
+*/coverage/
+.nyc_output/
+*.log
+npm-debug.log*
 .DS_Store
+tmp/
+.cache/
