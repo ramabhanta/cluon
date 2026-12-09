@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070d1f"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="420" fill="url(#bg)"/>
+  <g stroke="#10B981" stroke-opacity="0.08">
+    <path d="M0 70H600M0 140H600M0 210H600M0 280H600M0 350H600"/>
+    <path d="M100 0V420M200 0V420M300 0V420M400 0V420M500 0V420"/>
+  </g>
+  <!-- Headband -->
+  <path d="M185 210 C185 95, 415 95, 415 210" fill="none" stroke="#cbd5e1" stroke-width="18" stroke-linecap="round"/>
+  <!-- Earcups -->
+  <rect x="155" y="195" width="54" height="105" rx="26" fill="#94a3b8" stroke="#e2e8f0" stroke-width="2"/>
+  <rect x="195" y="205" width="20" height="85" rx="10" fill="#334155"/>
+  <rect x="391" y="195" width="54" height="105" rx="26" fill="#94a3b8" stroke="#e2e8f0" stroke-width="2"/>
+  <rect x="385" y="205" width="20" height="85" rx="10" fill="#334155"/>
+  <circle cx="204" cy="155" r="7" fill="#facc15"/>
+  <g stroke="#10B981" stroke-width="2" fill="none" opacity="0.7">
+    <path d="M40 55V35H60M560 55V35H540M40 365V385H60M560 365V385H540"/>
+  </g>
+  <text x="54" y="380" font-family="monospace" font-size="12" fill="#10B981" opacity="0.85">RECOVERED // SONY-XM5-VERIFIED</text>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070d1f"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="420" fill="url(#bg)"/>
+  <g stroke="#00F0FF" stroke-opacity="0.08">
+    <path d="M0 70H600M0 140H600M0 210H600M0 280H600M0 350H600"/>
+    <path d="M100 0V420M200 0V420M300 0V420M400 0V420M500 0V420"/>
+  </g>
+  <!-- Lanyard strap -->
+  <path d="M250 35 L292 125 L308 125 L350 35" fill="none" stroke="#2563eb" stroke-width="18" stroke-linecap="round"/>
+  <circle cx="300" cy="128" r="10" fill="#94a3b8"/>
+  <!-- Brass key -->
+  <circle cx="332" cy="142" r="12" fill="none" stroke="#eab308" stroke-width="4"/>
+  <rect x="338" y="138" width="38" height="8" rx="2" fill="#eab308"/>
+  <!-- ID Card Holder -->
+  <rect x="200" y="142" width="200" height="225" rx="16" fill="url(#card)" stroke="#00F0FF" stroke-opacity="0.45" stroke-width="2.5"/>
+  <rect x="216" y="160" width="168" height="28" rx="6" fill="#2563eb"/>
+  <text x="300" y="179" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="13" fill="#ffffff">BESTIU SMART ID</text>
+  <rect x="235" y="202" width="60" height="72" rx="8" fill="#334155" stroke="#00F0FF" stroke-opacity="0.5"/>
+  <circle cx="265" cy="228" r="14" fill="#64748b"/>
+  <path d="M244 265 Q265 245 286 265" fill="#64748b"/>
+  <rect x="308" y="210" width="66" height="10" rx="3" fill="#475569"/>
+  <rect x="308" y="230" width="52" height="8" rx="3" fill="#334155"/>
+  <rect x="308" y="248" width="60" height="8" rx="3" fill="#00F0FF" fill-opacity="0.5"/>
+  <!-- Hairline corner crack -->
+  <path d="M366 365 L382 344 L398 352" fill="none" stroke="#cbd5e1" stroke-width="1.5" opacity="0.7"/>
+  <!-- Pin on strap -->
+  <circle cx="268" cy="78" r="11" fill="#8b5cf6" stroke="#e2e8f0" stroke-width="2"/>
+  <g stroke="#00F0FF" stroke-width="2" fill="none" opacity="0.65">
+    <path d="M40 55V35H60M560 55V35H540M40 365V385H60M560 365V385H540"/>
+  </g>
+  <text x="54" y="380" font-family="monospace" font-size="12" fill="#00F0FF" opacity="0.75">OPTICAL SIG // RFID-PASS-03</text>
+</svg>

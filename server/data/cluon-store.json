@@ -1,0 +1,368 @@
+{
+  "items": [
+    {
+      "id": "11111111-1111-4111-8111-111111111101",
+      "created_at": "2026-12-09T03:53:03.190Z",
+      "type": "found",
+      "title": "Space Gray MacBook Pro 14\"",
+      "category": "Electronics",
+      "description": "Found unattended on the 2nd-floor silent study pod table near Window 14. Includes protective sleeve and custom keyboard cover.",
+      "location": "Central Library",
+      "image_url": "http://localhost:5000/demo-images/macbook-pro.svg",
+      "ai_tags": [
+        "laptop",
+        "macbook",
+        "space-gray",
+        "apple",
+        "electronics",
+        "study-pod"
+      ],
+      "secret_clues": [
+        "Holographic NASA rocket sticker on the bottom-left corner of the lid",
+        "Small dent near the left USB-C charging port",
+        "Neon green silicone keyboard cover inside"
+      ],
+      "finder_name": "Officer Arjun Rao",
+      "finder_phone": "+91 98490 11223",
+      "finder_role": "Campus Security",
+      "finder_contact": "Central Library Desk — Officer Arjun Rao (+91 98490 11223)",
+      "status": "active",
+      "user_email": "campus.patrol@bestiu.edu.in"
+    },
+    {
+      "id": "11111111-1111-4111-8111-111111111102",
+      "created_at": "2026-12-09T01:53:03.190Z",
+      "type": "found",
+      "title": "AirPods Pro (Matte Black Case)",
+      "category": "Electronics",
+      "description": "Wireless earbuds in a protective matte black case discovered beside the espresso counter seating booth.",
+      "location": "Cafeteria",
+      "image_url": "http://localhost:5000/demo-images/airpods-pro.svg",
+      "ai_tags": [
+        "earbuds",
+        "airpods",
+        "apple",
+        "matte-black",
+        "audio",
+        "wireless"
+      ],
+      "secret_clues": [
+        "Yellow Pikachu charm dangling from the side carabiner loop",
+        "Diagonal micro-scratch across the front LED status dot",
+        "Initials V.K. written inside the top lid in silver ink"
+      ],
+      "finder_name": "Priya Sharma",
+      "finder_phone": "+91 98490 44556",
+      "finder_role": "Student",
+      "finder_contact": "Cafeteria Counter #2 — Priya Sharma (+91 98490 44556)",
+      "status": "active",
+      "user_email": "priya.sharma@bestiu.edu.in"
+    },
+    {
+      "id": "11111111-1111-4111-8111-111111111103",
+      "created_at": "2026-12-08T23:53:03.190Z",
+      "type": "found",
+      "title": "BESTIU Campus Smart ID & Lanyard",
+      "category": "ID/Cards",
+      "description": "Student RFID access card inside a clear rigid badge holder with a royal blue campus lanyard found near Auditorium stairs.",
+      "location": "Block-A",
+      "image_url": "http://localhost:5000/demo-images/campus-id.svg",
+      "ai_tags": [
+        "id-card",
+        "lanyard",
+        "rfid",
+        "badge",
+        "student-card",
+        "blue"
+      ],
+      "secret_clues": [
+        "Enamel anime pin clipped on the lanyard strap",
+        "Hairline crack at the bottom-right corner of the plastic sleeve",
+        "Single brass hostel key numbered 204 on the split ring"
+      ],
+      "finder_name": "Inspector Ramesh",
+      "finder_phone": "+91 98490 77889",
+      "finder_role": "Campus Security",
+      "finder_contact": "Block-A Security Desk — Inspector Ramesh (+91 98490 77889)",
+      "status": "active",
+      "user_email": "security.blocka@bestiu.edu.in"
+    },
+    {
+      "id": "11111111-1111-4111-8111-111111111104",
+      "created_at": "2026-12-08T20:53:03.190Z",
+      "type": "found",
+      "title": "Cobalt Hydro Flask Bottle (32 oz)",
+      "category": "Keys/Bottle",
+      "description": "Insulated stainless steel water bottle left on the bleachers after the evening basketball scrimmage.",
+      "location": "Sports Arena",
+      "image_url": "http://localhost:5000/demo-images/hydro-flask.svg",
+      "ai_tags": [
+        "bottle",
+        "hydro-flask",
+        "cobalt-blue",
+        "insulated",
+        "sports"
+      ],
+      "secret_clues": [
+        "Hexagonal white Hackathon Winner sticker near the base",
+        "Noticeable dent on the bottom rim directly below the logo",
+        "Black paracord carry strap with a crimson release buckle"
+      ],
+      "finder_name": "Coach Vikram",
+      "finder_phone": "+91 98490 33445",
+      "finder_role": "Faculty / Staff",
+      "finder_contact": "Sports Arena Locker Desk — Coach Vikram (+91 98490 33445)",
+      "status": "active",
+      "user_email": "sports.desk@bestiu.edu.in"
+    },
+    {
+      "id": "11111111-1111-4111-8111-111111111105",
+      "created_at": "2026-12-08T15:53:03.190Z",
+      "type": "found",
+      "title": "Charcoal Tech Backpack (16\" Sleeve)",
+      "category": "Bags",
+      "description": "Water-resistant commuter backpack found near Workstation 12 in the AI & Robotics lab.",
+      "location": "Tech Labs",
+      "image_url": "http://localhost:5000/demo-images/tech-backpack.svg",
+      "ai_tags": [
+        "backpack",
+        "bag",
+        "charcoal",
+        "commuter",
+        "robotics"
+      ],
+      "secret_clues": [
+        "Missing red zipper pull on the upper front stash pocket",
+        "Graphing calculator stored inside the internal mesh sleeve",
+        "Embroidered BESTIU Robotics Club patch on the left shoulder strap"
+      ],
+      "finder_name": "Prof. Ananya Iyer",
+      "finder_phone": "+91 98490 66778",
+      "finder_role": "Faculty / Staff",
+      "finder_contact": "Tech Labs Room 304 — Prof. Ananya Iyer (+91 98490 66778)",
+      "status": "active",
+      "user_email": "ananya.iyer@bestiu.edu.in"
+    },
+    {
+      "id": "11111111-1111-4111-8111-111111111106",
+      "created_at": "2026-12-08T09:53:03.190Z",
+      "type": "found",
+      "title": "Silver Chronograph Wristwatch",
+      "category": "Accessories",
+      "description": "Stainless steel analog chronograph watch picked up near the Main Gate biometric turnstiles.",
+      "location": "Main Gate",
+      "image_url": "http://localhost:5000/demo-images/chrono-watch.svg",
+      "ai_tags": [
+        "watch",
+        "chronograph",
+        "silver",
+        "steel",
+        "accessory"
+      ],
+      "secret_clues": [
+        "Engraved date 14.08.24 on the rear stainless caseback",
+        "Electric blue tip on the sweeping second hand",
+        "Light scuff mark near the 4 o-clock tachymeter bezel"
+      ],
+      "finder_name": "Guard Suresh",
+      "finder_phone": "+91 98490 99001",
+      "finder_role": "Campus Security",
+      "finder_contact": "Main Gate Security Booth — Guard Suresh (+91 98490 99001)",
+      "status": "active",
+      "user_email": "gate.security@bestiu.edu.in"
+    },
+    {
+      "id": "11111111-1111-4111-8111-111111111107",
+      "created_at": "2026-12-07T23:53:03.190Z",
+      "type": "found",
+      "title": "Sony WH-1000XM5 ANC Headphones",
+      "category": "Electronics",
+      "description": "Midnight silver noise-canceling over-ear headphones turned in at Central Library Circulation Desk.",
+      "location": "Central Library",
+      "image_url": "http://localhost:5000/demo-images/sony-headphones.svg",
+      "ai_tags": [
+        "headphones",
+        "sony",
+        "xm5",
+        "anc",
+        "audio",
+        "electronics"
+      ],
+      "secret_clues": [
+        "Braided USB-C cable inside the hard shell case pocket",
+        "Tiny gold star sticker on the inner left headband hinge"
+      ],
+      "finder_name": "Officer Meera Nair",
+      "finder_phone": "+91 98490 22334",
+      "finder_role": "Campus Security",
+      "finder_contact": "Central Library Vault — Officer Meera Nair (+91 98490 22334)",
+      "status": "recovered",
+      "user_email": "library.vault@bestiu.edu.in",
+      "claimant_name": "Vinay Kumar",
+      "claimant_phone": "+91 9876543210",
+      "claimant_email": "demo.judge@bestiu.edu.in",
+      "claimant_role": "Student",
+      "verified_at": "2026-12-08T03:53:03.190Z",
+      "recovery_code": "CLN-849201"
+    },
+    {
+      "id": "11111111-1111-4111-8111-111111111108",
+      "created_at": "2026-12-08T17:53:03.190Z",
+      "type": "found",
+      "title": "Belkin 65W GaN USB-C Charger & Cable",
+      "category": "Electronics",
+      "description": "White dual-port fast charger with braided cable found in Tech Labs Seminar Hall Row 3.",
+      "location": "Tech Labs",
+      "image_url": "http://localhost:5000/demo-images/macbook-pro.svg",
+      "ai_tags": [
+        "charger",
+        "usb-c",
+        "belkin",
+        "gan",
+        "electronics"
+      ],
+      "secret_clues": [
+        "Blue electrical tape band wrapped near the USB-C plug",
+        "Small ink initial R.K. on the wall prongs side"
+      ],
+      "finder_name": "Vinay Kumar",
+      "finder_phone": "+91 9876543210",
+      "finder_role": "Student",
+      "finder_contact": "Vinay Kumar (Student) · +91 9876543210",
+      "status": "recovered",
+      "user_email": "demo.judge@bestiu.edu.in",
+      "claimant_name": "Riya Kulkarni",
+      "claimant_phone": "+91 98490 55443",
+      "claimant_email": "riya.k@bestiu.edu.in",
+      "claimant_role": "Student",
+      "verified_at": "2026-12-09T00:53:03.190Z",
+      "recovery_code": "CLN-517284"
+    },
+    {
+      "id": "22222222-2222-4222-8222-222222222201",
+      "created_at": "2026-12-09T04:23:03.190Z",
+      "type": "lost",
+      "title": "Lost MacBook Pro 14\" Space Gray",
+      "category": "Electronics",
+      "description": "Left my 14-inch Space Gray MacBook Pro on the 2nd floor study pod in Central Library after compiler design lab. Has stickers on lid.",
+      "location": "Central Library",
+      "image_url": "http://localhost:5000/demo-images/macbook-pro.svg",
+      "ai_tags": [
+        "laptop",
+        "macbook",
+        "space-gray",
+        "apple",
+        "library"
+      ],
+      "secret_clues": [],
+      "finder_contact": "demo.judge@bestiu.edu.in",
+      "status": "active",
+      "user_email": "demo.judge@bestiu.edu.in"
+    },
+    {
+      "id": "22222222-2222-4222-8222-222222222202",
+      "created_at": "2026-12-09T02:53:03.190Z",
+      "type": "lost",
+      "title": "Missing AirPods Pro in Black Silicone Case",
+      "category": "Electronics",
+      "description": "Dropped my AirPods Pro case near the Cafeteria coffee counter during lunch break. Has a small yellow keychain charm.",
+      "location": "Cafeteria",
+      "image_url": "http://localhost:5000/demo-images/airpods-pro.svg",
+      "ai_tags": [
+        "earbuds",
+        "airpods",
+        "black-case",
+        "cafeteria",
+        "audio"
+      ],
+      "secret_clues": [],
+      "finder_contact": "demo.judge@bestiu.edu.in",
+      "status": "active",
+      "user_email": "demo.judge@bestiu.edu.in"
+    },
+    {
+      "id": "22222222-2222-4222-8222-222222222203",
+      "created_at": "2026-12-08T22:53:03.190Z",
+      "type": "lost",
+      "title": "Lost Cobalt Blue Hydro Flask 32oz",
+      "category": "Keys/Bottle",
+      "description": "Left my blue insulated water bottle near the Sports Arena court benches after practice.",
+      "location": "Sports Arena",
+      "image_url": "http://localhost:5000/demo-images/hydro-flask.svg",
+      "ai_tags": [
+        "bottle",
+        "hydro-flask",
+        "blue",
+        "sports-arena"
+      ],
+      "secret_clues": [],
+      "finder_contact": "demo.judge@bestiu.edu.in",
+      "status": "active",
+      "user_email": "demo.judge@bestiu.edu.in"
+    }
+  ],
+  "verifications": [
+    {
+      "id": "33333333-3333-4333-8333-333333333301",
+      "created_at": "2026-12-08T03:53:03.190Z",
+      "lost_item_id": null,
+      "found_item_id": "11111111-1111-4111-8111-111111111107",
+      "match_score": 96,
+      "questions": [
+        "What specific cable or accessory is stored inside the zippered mesh pocket of the headphone case?",
+        "Describe the small decorative mark or sticker located on the inner headband hinge."
+      ],
+      "is_verified": true,
+      "recovery_code": "CLN-849201",
+      "receipt_id": "RCP-410829",
+      "mode": "standard",
+      "tier": "high_value",
+      "requires_spot_check": true,
+      "pass_status": "DIGITAL PROOF VERIFIED — FINAL SPOT CHECK REQUIRED",
+      "confidence": 96,
+      "feedback": "Exact match on both concealed visual signatures.",
+      "spot_instructions": "Because this is a high-value item (Laptop/Mobile/Watch/Audio), final handover requires a 30-second Live Spot Verification in front of the Finder/Identifier (unlock device password/PIN, match live serial, or show original ID/bill on spot).",
+      "finder_name": "Officer Meera Nair",
+      "finder_phone": "+91 98490 22334",
+      "finder_role": "Campus Security",
+      "finder_contact": "Central Library Vault — Officer Meera Nair (+91 98490 22334)",
+      "pickup_location": "BESTIU Campus — Central Library Helpdesk / Block-A Security & Verification Desk",
+      "claimant_name": "Vinay Kumar",
+      "claimant_phone": "+91 9876543210",
+      "claimant_email": "demo.judge@bestiu.edu.in",
+      "claimant_role": "Student",
+      "verified_at": "2026-12-08T03:53:03.190Z"
+    },
+    {
+      "id": "33333333-3333-4333-8333-333333333302",
+      "created_at": "2026-12-09T00:53:03.190Z",
+      "lost_item_id": null,
+      "found_item_id": "11111111-1111-4111-8111-111111111108",
+      "match_score": 94,
+      "questions": [
+        "What colored tape or band is wrapped near the USB-C connector?",
+        "What initials are marked on the wall-prong side of the brick?"
+      ],
+      "is_verified": true,
+      "recovery_code": "CLN-517284",
+      "receipt_id": "RCP-728491",
+      "mode": "standard",
+      "tier": "high_value",
+      "requires_spot_check": true,
+      "pass_status": "DIGITAL PROOF VERIFIED — FINAL SPOT CHECK REQUIRED",
+      "confidence": 94,
+      "feedback": "Rightful owner confirmed both distinguishing marks.",
+      "spot_instructions": "Because this is a high-value item, final handover requires a 30-second Live Spot Verification in front of the Finder/Identifier.",
+      "finder_name": "Vinay Kumar",
+      "finder_phone": "+91 9876543210",
+      "finder_role": "Student",
+      "finder_contact": "Vinay Kumar (Student) · +91 9876543210",
+      "pickup_location": "BESTIU Campus — Tech Labs Helpdesk / Block-A Security & Verification Desk",
+      "claimant_name": "Riya Kulkarni",
+      "claimant_phone": "+91 98490 55443",
+      "claimant_email": "riya.k@bestiu.edu.in",
+      "claimant_role": "Student",
+      "verified_at": "2026-12-09T00:53:03.190Z"
+    }
+  ]
+}

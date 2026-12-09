@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070d1f"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#cbd5e1"/>
+      <stop offset="50%" stop-color="#64748b"/>
+      <stop offset="100%" stop-color="#94a3b8"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="420" fill="url(#bg)"/>
+  <g stroke="#00F0FF" stroke-opacity="0.08">
+    <path d="M0 70H600M0 140H600M0 210H600M0 280H600M0 350H600"/>
+    <path d="M100 0V420M200 0V420M300 0V420M400 0V420M500 0V420"/>
+  </g>
+  <!-- Watch band -->
+  <rect x="256" y="45" width="88" height="330" rx="14" fill="url(#steel)" stroke="#475569" stroke-width="2"/>
+  <line x1="256" y1="90" x2="344" y2="90" stroke="#334155" stroke-width="2"/>
+  <line x1="256" y1="330" x2="344" y2="330" stroke="#334155" stroke-width="2"/>
+  <!-- Bezel & Dial -->
+  <circle cx="300" cy="210" r="82" fill="url(#steel)" stroke="#e2e8f0" stroke-width="2"/>
+  <circle cx="300" cy="210" r="68" fill="#090f1f" stroke="#334155" stroke-width="2"/>
+  <!-- Subdials -->
+  <circle cx="275" cy="210" r="14" fill="#1e293b" stroke="#475569"/>
+  <circle cx="325" cy="210" r="14" fill="#1e293b" stroke="#475569"/>
+  <circle cx="300" cy="236" r="14" fill="#1e293b" stroke="#475569"/>
+  <!-- Hands -->
+  <line x1="300" y1="210" x2="300" y2="162" stroke="#f8fafc" stroke-width="4" stroke-linecap="round"/>
+  <line x1="300" y1="210" x2="338" y2="210" stroke="#f8fafc" stroke-width="3" stroke-linecap="round"/>
+  <line x1="300" y1="210" x2="262" y2="178" stroke="#00F0FF" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="300" cy="210" r="5" fill="#00F0FF"/>
+  <g stroke="#00F0FF" stroke-width="2" fill="none" opacity="0.65">
+    <path d="M40 55V35H60M560 55V35H540M40 365V385H60M560 365V385H540"/>
+  </g>
+  <text x="54" y="380" font-family="monospace" font-size="12" fill="#00F0FF" opacity="0.75">OPTICAL SIG // CHRONO-STEEL-06</text>
+</svg>
